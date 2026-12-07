@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lenta": {
+      "command": "python",
+      "args": ["tape_mcp.py"],
+      "env": {
+        "TAPE_URL": "http://127.0.0.1:8099"
+      }
+    }
+  }
+}

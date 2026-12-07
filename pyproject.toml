@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lenta-casino"
+version = "0.4.0"
+description = "Аудируемое казино с публичной лентой билетов: commit-reveal исходы, RTP из ленты, MCP-сервер для агентов. Симуляция."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "lenta", email = "noreply@example.com" }]
+keywords = [
+  "mcp", "mcp-server", "model-context-protocol", "agents", "ai-agents",
+  "casino", "provably-fair", "commit-reveal", "terminal", "tui",
+  "simulation", "benchmark",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Games/Entertainment :: Simulation",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/OWNER/lenta"
+Documentation = "https://github.com/OWNER/lenta#readme"
+Source = "https://github.com/OWNER/lenta"
+Issues = "https://github.com/OWNER/lenta/issues"
+
+[project.scripts]
+lenta = "lenta.tui:main"
+lenta-mcp = "lenta.mcp:main"
+
+[tool.setuptools]
+packages = ["lenta"]
+
+[tool.setuptools.package-data]
+lenta = ["py.typed"]
