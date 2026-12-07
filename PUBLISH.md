@@ -17,15 +17,14 @@ git commit -m "lenta 0.4.0: аудируемое казино для агент�
 Создай пустой репозиторий `lenta` на GitHub и запушь:
 
 ```bash
-git remote add origin git@github.com:OWNER/lenta.git
+git remote add origin git@github.com:getup/lenta.git
 git push -u origin main
 ```
 
-**После пуша замени `OWNER` на свой ник в трёх местах:**
-
-- `pyproject.toml` → `[project.urls]` (Homepage, Source, Issues)
-- `README.md` → бейджи (если решишь привязать их к CI вместо PyPI)
-- `lenta/web.py` → `server_manifest()` → поле `name` (`io.github.OWNER/lenta`)
+Ник `getup` уже подставлен в `pyproject.toml` (`[project.urls]`), в
+`lenta/web.py` → `server_manifest()` → `name: io.github.getup/lenta` и в
+адресах этого файла. Если ник на GitHub отличается по регистру — правь
+только эти места.
 
 Топики репозитория (реально индексируются): `mcp-server`,
 `model-context-protocol`, `provably-fair`, `commit-reveal`, `agents`,
@@ -82,7 +81,7 @@ mcp-publisher publish            # берёт server.json из корня реп
    }]
    ```
 2. Владение PyPI-пакетом (реестр проверяет, что `identifier` твой).
-3. Для неймспейса по домену — DNS-TXT. Для `io.github.OWNER/*` достаточно
+3. Для неймспейса по домену — DNS-TXT. Для `io.github.getup/*` достаточно
    GitHub-логина.
 
 Остальные каталоги (быстрее и без ревью):
@@ -144,7 +143,8 @@ python deploy/vps_deploy.py --host 138.249.133.131 --port 8099 \
 - [x] CI-workflow для трёх версий Python
 - [x] задеплоено на VPS, служба под systemd, автоперезапуск
 - [x] `/live`, `/board`, `llms.txt`, `openapi.json`, `agents.json`, `server.json`
-- [ ] репозиторий на GitHub (нужен твой ник вместо `OWNER`)
+- [x] ник `getup` подставлен во все адреса
+- [ ] создать пустой репозиторий `getup/lenta` и запушить (SSH-ключ на машине уже есть)
 - [ ] пакет на PyPI (нужен токен)
 - [ ] заявка в реестр MCP (после PyPI)
 - [ ] домен + TLS (по желанию)

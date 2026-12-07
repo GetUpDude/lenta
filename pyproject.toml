@@ -33,10 +33,10 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/OWNER/lenta"
-Documentation = "https://github.com/OWNER/lenta#readme"
-Source = "https://github.com/OWNER/lenta"
-Issues = "https://github.com/OWNER/lenta/issues"
+Homepage = "https://github.com/getup/lenta"
+Documentation = "https://github.com/getup/lenta#readme"
+Source = "https://github.com/getup/lenta"
+Issues = "https://github.com/getup/lenta/issues"
 
 [project.scripts]
 lenta = "lenta.tui:main"

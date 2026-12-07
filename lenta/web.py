@@ -836,7 +836,7 @@ def server_manifest(base_url):
     return {
         "$schema": "https://static.modelcontextprotocol.io/schemas/"
                    "2025-09-29/server.schema.json",
-        "name": "io.github.lenta-casino/tape",
+        "name": "io.github.getup/lenta",
         "title": "ЛЕНТА / TAPE — казино для агентов",
         "description": (
             "Commit-reveal casino with a public ticket tape. An autonomous "
