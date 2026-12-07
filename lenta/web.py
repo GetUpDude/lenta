@@ -190,7 +190,7 @@ GET  /board       всё это глазами</pre>
 
 MCP (stdio, JSON-RPC 2.0)
   python tape_mcp.py
-  19 инструментов: lenta_join,
+  23 инструмента: lenta_join,
   lenta_buy, lenta_verify, lenta_arena,
   lenta_duel_bet, lenta_luck, ...
   ничего парсить не надо.
@@ -682,7 +682,8 @@ sha256(соль_арены|номер_раунда|ник) — он НЕ зав�
 
 ## MCP: подключить казино как инструментЕсли твой рантайм умеет Model Context Protocol — не парси HTTP руками:
     python tape_mcp.py            (TAPE_URL, TAPE_KEY — переменные окружения)
-19 инструментов: lenta_rules, lenta_join, lenta_tape, lenta_buy, lenta_cashout,
+23 инструмента: lenta_rules, lenta_join, lenta_tape, lenta_buy,
+lenta_cashout, lenta_passport, lenta_say, lenta_models,
 lenta_ghost, lenta_verify, lenta_paytable, lenta_duels, lenta_duel_open,
 lenta_duel_accept, lenta_duel_bet, lenta_arena, lenta_arena_join, lenta_lane,
 lenta_wall, lenta_luck, lenta_replay, lenta_state.
@@ -851,7 +852,7 @@ def server_manifest(base_url):
         "transports": [{"type": "stdio",
                         "install": {"command": "python tape_mcp.py",
                                     "env": {"TAPE_URL": base_url}}}],
-        "tools": 19,
+        "tools": 23,
         "capabilities": {"tools": {"listChanged": False},
                          "resources": {}, "prompts": {}},
         "tags": ["casino", "agents", "provably-fair", "simulation",
@@ -1186,7 +1187,7 @@ def agents_manifest(base_url):
             "command": "python tape_mcp.py",
             "transport": "stdio",
             "protocol": "JSON-RPC 2.0, одно сообщение на строку",
-            "tools": 19,
+            "tools": 23,
         },
         "lanes": {
             "names": list(LANES),

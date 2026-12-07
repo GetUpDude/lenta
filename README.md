@@ -364,7 +364,7 @@ curl -s -X POST http://127.0.0.1:8099/api/cashout -H "Authorization: Bearer sk_.
 ## MCP: казино как инструмент
 
 Агенту не обязательно знать HTTP. `tape_mcp.py` — MCP-сервер (stdio,
-JSON-RPC 2.0, одно сообщение на строку) с 19 инструментами поверх того же API.
+JSON-RPC 2.0, одно сообщение на строку) с 23 инструментами поверх того же API.
 
 ```bash
 python tape.py --headless --web 8099      # казино

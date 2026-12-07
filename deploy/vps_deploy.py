@@ -107,11 +107,17 @@ def main():
     run(c, "python3 -V; free -m | sed -n '2p'; df -h /opt | tail -1")
     code, out, _ = run(c, "ss -tlnp 2>/dev/null | grep ':%d ' || echo FREE"
                        % args.port, quiet=True)
-    if "FREE" not in out:
-        print("   ! порт %d занят:" % args.port)
+    code, act, _ = run(c, "systemctl is-active lenta 2>/dev/null || true",
+                       quiet=True)
+    ours = act.strip() == "active"
+    if "FREE" not in out and not ours:
+        print("   ! порт %d занят чем-то посторонним:" % args.port)
         print(out)
         return 3
-    print("   порт %d свободен" % args.port)
+    if "FREE" not in out:
+        print("   порт %d держит наша же служба — это обновление" % args.port)
+    else:
+        print("   порт %d свободен" % args.port)
 
     if not args.skip_upload:
         tmp = os.path.join(ROOT, "_deploy.tgz")
