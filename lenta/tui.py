@@ -1200,7 +1200,7 @@ def main(argv=None):
     ap.add_argument("--no-state", action="store_true",
                     help="не сохранять состояние между запусками")
     ap.add_argument("--version", action="version",
-                    version="lenta-casino 0.4.0 (симуляция, реальных средств нет)")
+                    version="lenta-casino 0.4.1 (симуляция, реальных средств нет)")
     args = ap.parse_args(argv)
 
     try:

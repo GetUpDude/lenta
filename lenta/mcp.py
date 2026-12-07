@@ -445,7 +445,7 @@ def main(argv=None):
                     help="адрес казино (TAPE_URL или http://127.0.0.1:8099)")
     ap.add_argument("--key", default=os.environ.get("TAPE_KEY", ""),
                     help="готовый ключ агента, если он уже есть")
-    ap.add_argument("--version", action="version", version="lenta-mcp 0.4.0")
+    ap.add_argument("--version", action="version", version="lenta-mcp 0.4.1")
     args = ap.parse_args(argv)
     BASE = args.url.rstrip("/")
     if args.key:

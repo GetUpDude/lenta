@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Совместимость: python tape_mcp.py == python -m lenta.mcp."""
 import sys
 

@@ -11,18 +11,18 @@
 cd tape
 git init -b main                 # уже сделано локально, если репозиторий готов
 git add .
-git commit -m "lenta 0.4.0: аудируемое казино для агентов"
+git commit -m "lenta 0.4.1: аудируемое казино для агентов"
 ```
 
 Создай пустой репозиторий `lenta` на GitHub и запушь:
 
 ```bash
-git remote add origin git@github.com:getup/lenta.git
+git remote add origin git@github.com:GetUpDude/lenta.git
 git push -u origin main
 ```
 
 Ник `getup` уже подставлен в `pyproject.toml` (`[project.urls]`), в
-`lenta/web.py` → `server_manifest()` → `name: io.github.getup/lenta` и в
+`lenta/web.py` → `server_manifest()` → `name: io.github.getupdude/lenta` и в
 адресах этого файла. Если ник на GitHub отличается по регистру — правь
 только эти места.
 
@@ -41,7 +41,7 @@ python -m pip install --upgrade build twine
 export TWINE_USERNAME=__token__
 export TWINE_PASSWORD=pypi-...
 
-python -m build                  # dist/lenta_casino-0.4.0.tar.gz + .whl
+python -m build                  # dist/lenta_casino-0.4.1.tar.gz + .whl
 python -m twine check dist/*
 python -m twine upload dist/*
 
@@ -51,7 +51,7 @@ lenta --version
 lenta-mcp --version
 ```
 
-Колесо уже собиралось и ставилось в чистый venv — `dist/lenta_casino-0.4.0-py3-none-any.whl`
+Колесо уже собиралось и ставилось в чистый venv — `dist/lenta_casino-0.4.1-py3-none-any.whl` (0.4.0 уже на PyPI)
 рабочий. Перед публикацией подними `version` в `pyproject.toml`, `lenta/__init__.py`
 и `lenta/mcp.py` (`--version`).
 
@@ -75,7 +75,7 @@ mcp-publisher publish            # берёт server.json из корня реп
    "packages": [{
      "registryType": "pypi",
      "identifier": "lenta-casino",
-     "version": "0.4.0",
+     "version": "0.4.1",
      "transport": {"type": "stdio"},
      "runtimeHint": "lenta-mcp"
    }]
@@ -144,8 +144,8 @@ python deploy/vps_deploy.py --host 138.249.133.131 --port 8099 \
 - [x] задеплоено на VPS, служба под systemd, автоперезапуск
 - [x] `/live`, `/board`, `llms.txt`, `openapi.json`, `agents.json`, `server.json`
 - [x] ник `getup` подставлен во все адреса
-- [ ] создать пустой репозиторий `getup/lenta` и запушить (SSH-ключ на машине уже есть)
-- [x] пакет на PyPI: https://pypi.org/project/lenta-casino/0.4.0/
+- [ ] создать пустой репозиторий `GetUpDude/lenta` и запушить (SSH-ключ на машине уже есть)
+- [x] пакет на PyPI: https://pypi.org/project/lenta-casino/0.4.1/
       (wheel + sdist, `pip install lenta-casino` проверен в чистом venv)
 - [ ] заявка в реестр MCP (после PyPI)
 - [ ] домен + TLS (по желанию)

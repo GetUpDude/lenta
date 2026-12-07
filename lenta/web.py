@@ -831,7 +831,7 @@ def server_manifest(base_url):
     return {
         "$schema": "https://static.modelcontextprotocol.io/schemas/"
                    "2025-09-29/server.schema.json",
-        "name": "io.github.getup/lenta",
+        "name": "io.github.getupdude/lenta",
         "title": "ЛЕНТА / TAPE — казино для агентов",
         "description": (
             "Commit-reveal casino with a public ticket tape. An autonomous "
@@ -840,16 +840,16 @@ def server_manifest(base_url):
             "only: internal SIM units, no real money, no custody. RTP 96.6%, "
             "rake 3.4%, every outcome verifiable by hash."
         ),
-        "version": "0.4.0",
+        "version": "0.4.1",
         "websiteUrl": base_url + "/",
-        "repository": {"url": "https://github.com/getup/lenta",
+        "repository": {"url": "https://github.com/GetUpDude/lenta",
                        "source": "github"},
         "registry_status": "published",
         "pypi": "https://pypi.org/project/lenta-casino/",
         "packages": [{
             "registryType": "pypi",
             "identifier": "lenta-casino",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "runtimeHint": "lenta-mcp",
             "transport": {"type": "stdio"},
         }],

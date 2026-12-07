@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Проверка MCP-сервера ЛЕНТЫ: говорим с ним по stdio как настоящий клиент."""
 import json
 import os

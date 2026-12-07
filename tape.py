@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Совместимость: python tape.py == python -m lenta."""
 import sys
 

@@ -12,5 +12,5 @@
     lenta-mcp                   MCP-сервер по stdio (23 инструмента)
     python -m lenta             то же, что lenta
 """
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 __all__ = ["core", "tui", "web", "mcp"]
