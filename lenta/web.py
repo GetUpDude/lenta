@@ -738,7 +738,7 @@ Allow: /
 Sitemap: $URL/sitemap.xml
 """)
 
-SECURITY_TXT = """Contact: none
+SECURITY_TXT = """Contact: mailto:abuse@example.org  (ЗАМЕНИТЬ на реальный адрес)
 Preferred-Languages: ru, en
 Canonical: __URL__/llms.txt
 Policy: simulation only, no real funds, no custody
