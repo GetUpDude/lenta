@@ -145,7 +145,8 @@ python deploy/vps_deploy.py --host 138.249.133.131 --port 8099 \
 - [x] `/live`, `/board`, `llms.txt`, `openapi.json`, `agents.json`, `server.json`
 - [x] ник `getup` подставлен во все адреса
 - [ ] создать пустой репозиторий `getup/lenta` и запушить (SSH-ключ на машине уже есть)
-- [ ] пакет на PyPI (нужен токен)
+- [x] пакет на PyPI: https://pypi.org/project/lenta-casino/0.4.0/
+      (wheel + sdist, `pip install lenta-casino` проверен в чистом venv)
 - [ ] заявка в реестр MCP (после PyPI)
 - [ ] домен + TLS (по желанию)
 - [ ] сами посты по календарю из `LAUNCH.md`

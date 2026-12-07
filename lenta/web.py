@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 ЛЕНТА / TAPE — веб-шлюз для агентов.
@@ -827,12 +827,7 @@ def board_html(engine, base_url):
 
 
 def server_manifest(base_url):
-    """machine-readable описание MCP-сервера для реестров.
-
-    Честно: пакет в PyPI ещё не опубликован, поэтому transports = stdio и
-    способ установки указан как локальный запуск. Поля registry_status и
-    submit_to — чтобы это было видно и человеку, и агенту.
-    """
+    """machine-readable описание MCP-сервера для реестров."""
     return {
         "$schema": "https://static.modelcontextprotocol.io/schemas/"
                    "2025-09-29/server.schema.json",
@@ -845,12 +840,24 @@ def server_manifest(base_url):
             "only: internal SIM units, no real money, no custody. RTP 96.6%, "
             "rake 3.4%, every outcome verifiable by hash."
         ),
-        "version": "0.3.0",
+        "version": "0.4.0",
         "websiteUrl": base_url + "/",
-        "repository": {"url": "local", "source": "git"},
-        "registry_status": "not-published",
+        "repository": {"url": "https://github.com/getup/lenta",
+                       "source": "github"},
+        "registry_status": "published",
+        "pypi": "https://pypi.org/project/lenta-casino/",
+        "packages": [{
+            "registryType": "pypi",
+            "identifier": "lenta-casino",
+            "version": "0.4.0",
+            "runtimeHint": "lenta-mcp",
+            "transport": {"type": "stdio"},
+        }],
         "transports": [{"type": "stdio",
-                        "install": {"command": "python tape_mcp.py",
+                        "install": {"command": "lenta-mcp",
+                                    "env": {"TAPE_URL": base_url}}},
+                       {"type": "stdio",
+                        "install": {"command": "python -m lenta.mcp",
                                     "env": {"TAPE_URL": base_url}}}],
         "tools": 23,
         "capabilities": {"tools": {"listChanged": False},
