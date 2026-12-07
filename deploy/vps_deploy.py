@@ -130,7 +130,8 @@ def main():
         sftp.close()
         os.remove(tmp)
         run(c, "tar -xzf /tmp/lenta.tgz -C /opt && rm -f /tmp/lenta.tgz && "
-               "mkdir -p /var/log/lenta && ls %s | head" % args.dir)
+               "mkdir -p /var/log/lenta /var/lib/lenta && "
+               "ls %s | head" % args.dir)
 
     print("3. systemd-юнит")
     unit = """[Unit]
@@ -142,10 +143,12 @@ Wants=network-online.target
 Type=simple
 WorkingDirectory={dir}
 Environment=LENTA_LOG_DIR=/var/log/lenta
+Environment=LENTA_STATE=/var/lib/lenta/state.json
 Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 -m lenta --headless --web {port} --host 0.0.0.0 --bots {bots} --wave {wave}
 Restart=always
 RestartSec=3
+TimeoutStopSec=10
 NoNewPrivileges=true
 
 [Install]

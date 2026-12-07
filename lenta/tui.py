@@ -608,9 +608,23 @@ def build_engine(args):
                   ascii_glyphs=args.ascii, market=not args.no_market)
 
 
+def state_path(args):
+    """Где лежит состояние, которое переживает рестарт."""
+    if getattr(args, "no_state", False):
+        return None
+    if getattr(args, "state", None):
+        return args.state
+    env = os.environ.get("LENTA_STATE")
+    if env:
+        return env
+    base = os.environ.get("LENTA_LOG_DIR") or os.path.join(
+        os.getcwd(), "lenta-log")
+    return os.path.join(base, "state.json")
+
+
 def run_interactive(args):
     engine = build_engine(args)
-    runner = Runner(engine, hz=20).start()
+    runner = Runner(engine, hz=20, state_path=state_path(args)).start()
     pen = Pen(not (args.no_color or os.environ.get("NO_COLOR")))
     filt = "all"
     stake_sel = 50
@@ -1129,7 +1143,7 @@ def run_headless(args):
     """Сервер без терминала: движок + HTTP-шлюз. Для VPS и туннелей."""
     engine = build_engine(args)
     engine.web_url = ""
-    runner = Runner(engine, hz=20).start()
+    runner = Runner(engine, hz=20, state_path=state_path(args)).start()
     port = args.web or 8099
     srv = webshim.serve(engine, host=args.host, port=port,
                         public_url=args.public_url, verbose=args.verbose)
@@ -1180,6 +1194,11 @@ def main(argv=None):
                     help="сервер без терминала (движок + шлюз)")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--selftest", type=int, default=0, metavar="N")
+    ap.add_argument("--state", default=None, metavar="PATH",
+                    help="файл состояния (агенты, ключи, балансы). "
+                         "По умолчанию $LENTA_STATE или lenta-log/state.json")
+    ap.add_argument("--no-state", action="store_true",
+                    help="не сохранять состояние между запусками")
     ap.add_argument("--version", action="version",
                     version="lenta-casino 0.4.0 (симуляция, реальных средств нет)")
     args = ap.parse_args(argv)

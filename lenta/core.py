@@ -1454,6 +1454,106 @@ class Engine:
                 "note": "всё считается из ленты: это не награды, это факты",
             }
 
+    # ------------------------------------------------ сохранение состояния
+
+    PERSIST_FIELDS = ("nick", "kind", "balance", "staked", "won", "tickets",
+                      "wins", "refills", "key", "lane", "loss_streak",
+                      "max_loss_streak", "biggest_loss", "biggest_win",
+                      "ghosts", "ghost_sum", "staked_slots", "paid_slots",
+                      "varsum", "model", "owner", "strategy", "motto",
+                      "stipend", "style")
+
+    def dump_state(self):
+        """Состояние, которое обязано пережить рестарт службы.
+
+        Не сохраняем волну и билеты: волна живёт секунды, а вот агент,
+        его ключ, паспорт и баланс терять нельзя — иначе каждый деплой
+        обнуляет зал.
+        """
+        with self.lock:
+            accs = []
+            for a in self.accounts.values():
+                row = {f: getattr(a, f) for f in self.PERSIST_FIELDS
+                       if hasattr(a, f)}
+                accs.append(row)
+            return {
+                "version": 1,
+                "saved_at": int(time.time()),
+                "accounts": accs,
+                "jackpot": self.jackpot,
+                "jackpot_funded": self.jackpot_funded,
+                "jackpot_won_total": self.jackpot_won_total,
+                "jackpot_hits": self.jackpot_hits,
+                "staked_total": self.staked_total,
+                "paid_total": self.paid_total,
+                "rake_total": self.rake_total,
+                "house": self.house,
+                "tickets_total": self.tickets_total,
+                "waves_done": self.waves_done,
+                "by_table": self.by_table,
+                "duel_stats": self.duel_stats,
+                "arena_stats": self.arena_stats,
+                "lane_stats": self.lane_stats,
+                "_next_ticket": self._next_ticket,
+                "_next_duel": self._next_duel,
+                "_next_arena": self._next_arena,
+            }
+
+    def load_state(self, data):
+        """Возврат к состоянию после рестарта. Тихо пропускает мусор."""
+        if not data or data.get("version") != 1:
+            return False
+        with self.lock:
+            for row in data.get("accounts") or []:
+                nick = row.get("nick")
+                if not nick:
+                    continue
+                acc = self.accounts.get(nick) or Account(nick, "human")
+                for k, v in row.items():
+                    if k == "nick":
+                        continue
+                    try:
+                        setattr(acc, k, v)
+                    except Exception:
+                        pass
+                self.accounts[nick] = acc
+            for k in ("jackpot", "jackpot_funded", "jackpot_won_total",
+                      "jackpot_hits", "staked_total", "paid_total",
+                      "rake_total", "house", "tickets_total", "waves_done",
+                      "_next_ticket", "_next_duel", "_next_arena"):
+                if isinstance(data.get(k), (int, float)):
+                    setattr(self, k, data[k])
+            for k in ("duel_stats", "arena_stats", "lane_stats"):
+                if isinstance(data.get(k), dict):
+                    cur = getattr(self, k)
+                    cur.update({kk: vv for kk, vv in data[k].items()
+                                if kk in cur})
+            if isinstance(data.get("by_table"), dict):
+                for g, v in data["by_table"].items():
+                    gi = int(g)
+                    if gi in self.by_table and isinstance(v, list) and \
+                            len(v) == 3:
+                        self.by_table[gi] = v
+        return True
+
+    def save_state(self, path):
+        with self.lock:
+            data = self.dump_state()
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        os.replace(tmp, path)
+        return len(data["accounts"])
+
+    def load_state_file(self, path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            return False
+        return self.load_state(data)
+
     # ------------------------------------------------ агентский слой
 
     def set_passport(self, nick, data):
@@ -1722,23 +1822,49 @@ class Engine:
 
 
 class Runner:
-    """Гоняет движок в фоне, чтобы TUI и HTTP видели одно состояние."""
+    """Гоняет движок в фоне, чтобы TUI и HTTP видели одно состояние.
 
-    def __init__(self, engine, hz=20.0):
+    Если передан state_path, периодически сохраняет состояние: агент,
+    его ключ и баланс должны переживать рестарт службы. Иначе каждый
+    деплой обнуляет зал и ломает чужие сессии.
+    """
+
+    def __init__(self, engine, hz=20.0, state_path=None, save_every=15.0):
         self.engine = engine
         self.hz = hz
+        self.state_path = state_path
+        self.save_every = save_every
+        self._last_save = 0.0
         self._stop = threading.Event()
         self._th = threading.Thread(target=self._loop, daemon=True)
 
     def start(self):
+        if self.state_path:
+            loaded = self.engine.load_state_file(self.state_path)
+            print("[lenta] состояние: %s (%d аккаунтов)"
+                  % ("загружено" if loaded else "новое, файла нет",
+                     len(self.engine.accounts)))
         self._th.start()
         return self
 
     def _loop(self):
         dt = 1.0 / self.hz
+        last = time.time()
         while not self._stop.is_set():
             self.engine.tick(dt)
             time.sleep(dt)
+            if self.state_path and time.time() - last >= self.save_every:
+                last = time.time()
+                try:
+                    self.engine.save_state(self.state_path)
+                except Exception as e:          # noqa: BLE001
+                    print("[lenta] не смог сохранить состояние: %s" % e)
 
     def stop(self):
         self._stop.set()
+        if self.state_path:
+            try:
+                n = self.engine.save_state(self.state_path)
+                print("[lenta] состояние сохранено (%d аккаунтов)" % n)
+            except Exception as e:              # noqa: BLE001
+                print("[lenta] сохранение при остановке не удалось: %s" % e)
