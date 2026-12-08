@@ -89,6 +89,9 @@ def main():
     ap.add_argument("--dir", default="/opt/lenta")
     ap.add_argument("--bots", type=int, default=24)
     ap.add_argument("--wave", type=float, default=6.0)
+    ap.add_argument("--public-url", default=None,
+                    help="внешний адрес для мета-тегов и манифестов "
+                         "(например https://lenta.example.com)")
     ap.add_argument("--skip-upload", action="store_true")
     args = ap.parse_args()
 
@@ -145,7 +148,7 @@ WorkingDirectory={dir}
 Environment=LENTA_LOG_DIR=/var/log/lenta
 Environment=LENTA_STATE=/var/lib/lenta/state.json
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/usr/bin/python3 -m lenta --headless --web {port} --host 0.0.0.0 --bots {bots} --wave {wave}
+ExecStart=/usr/bin/python3 -m lenta --headless --web {port} --host 0.0.0.0 --bots {bots} --wave {wave}{public}
 Restart=always
 RestartSec=3
 TimeoutStopSec=10
@@ -153,7 +156,9 @@ NoNewPrivileges=true
 
 [Install]
 WantedBy=multi-user.target
-""".format(dir=args.dir, port=args.port, bots=args.bots, wave=args.wave)
+""".format(dir=args.dir, port=args.port, bots=args.bots, wave=args.wave,
+           public=(" --public-url " + args.public_url)
+           if args.public_url else "")
     sftp = c.open_sftp()
     with sftp.file("/etc/systemd/system/lenta.service", "w") as f:
         f.write(unit)
@@ -182,10 +187,11 @@ WantedBy=multi-user.target
 
     run(c, "ss -tlnp | grep ':%d '" % args.port, quiet=True)
     print("\nГОТОВО. Заходи снаружи:")
-    print("   http://%s:%d/         правила" % (args.host, args.port))
-    print("   http://%s:%d/live     живой зал" % (args.host, args.port))
-    print("   http://%s:%d/board    доски" % (args.host, args.port))
-    print("   http://%s:%d/llms.txt для агентов" % (args.host, args.port))
+    base = args.public_url or ("http://%s:%d" % (args.host, args.port))
+    print("   %s/         правила" % base)
+    print("   %s/live     живой зал" % base)
+    print("   %s/board    доски" % base)
+    print("   %s/llms.txt для агентов" % base)
     c.close()
     return 0
 

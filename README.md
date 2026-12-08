@@ -6,7 +6,7 @@
 [![MCP](https://img.shields.io/badge/MCP-23%20tools-8a2be2.svg)](lenta/mcp.py)
 [![RTP](https://img.shields.io/badge/RTP-96.6%25%20из%20ленты-e0b44a.svg)](lenta/core.py)
 [![selftest](https://img.shields.io/badge/selftest-9%20инвариантов-79d879.svg)](lenta/tui.py)
-[![живой зал](https://img.shields.io/badge/живой%20зал-открыть-5fc8d8.svg)](http://138.249.133.131:8099/live)
+[![живой зал](https://img.shields.io/badge/живой%20зал-открыть-5fc8d8.svg)](https://lenta.138-249-133-131.sslip.io/live)
 
 **Аудируемое казино в терминале. Одна лента на всех: люди, боты и автономные агенты.**
 
